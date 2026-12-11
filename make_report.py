@@ -141,6 +141,7 @@ def main():
     rec = jload(ROOT / "recordings" / "manifest.json", {})
     mosaic_probe = jload(RES / "mosaic_probe.json", {})
     cfgs = {r["config"]: r for r in ev.get("configs", [])}
+    cal = jload(RES / "adaptive_calibration.json", {"cameras": {}})
 
     pdf = Report(format="letter", unit="in")
     pdf.set_margins(0.6, 0.5, 0.6)
@@ -164,9 +165,14 @@ def main():
         f"frames over my framed TCP protocol **VSP/1**. **receiver.py** parses, decodes and runs background-subtraction "
         f"motion detection. It then composes every camera into one labeled grid and encodes that grid as **one H.264 video** "
         f"(mosaic.mp4). {len(live)} of {len(inv.get('cameras', []))} inventoried cameras were live. On a matched "
-        f"{f(ev.get('window_s'), 0)}-second window of all live cameras, the adaptive policy (2/10 fps, JPEG q60) used "
-        f"{f(a60.get('mbps'), 3)} Mbps sender-to-receiver versus {f(f60.get('mbps'), 3)} Mbps for fixed 10 fps q60, "
-        f"with motion F1 {f(a60.get('cv_f1'))} vs {f(f60.get('cv_f1'))} on {ev.get('labels', 0)} hand-labelled instants.")
+        f"{f(ev.get('window_s'), 0)}-second window of all live cameras, JPEG quality 90/60/30 at 10 fps needed "
+        f"{f(cfgs.get('F90', {}).get('mbps'), 2)}/{f(f60.get('mbps'), 2)}/{f(cfgs.get('F30', {}).get('mbps'), 2)} Mbps "
+        f"sender-to-receiver (PSNR {f(cfgs.get('F90', {}).get('psnr_db'), 1)}/{f(f60.get('psnr_db'), 1)}/"
+        f"{f(cfgs.get('F30', {}).get('psnr_db'), 1)} dB). **Honest result on the adaptive policy:** it made "
+        f"{a60.get('policy_changes', 0)} mode changes, because its motion score was too coarse for these distant "
+        f"views (Section 4.1). It therefore behaved as a fixed 2 fps stream ({f(a60.get('mbps'), 3)} Mbps) plus a q90 "
+        f"refresh every 10 s. Motion detection reached F1 {f(f60.get('cv_f1'))}-{f(cfgs.get('F30', {}).get('cv_f1'))} "
+        f"on {ev.get('labels', 0)} hand-labelled instants, limited by the detector more than by compression.")
 
     # ------------------------------------------------------------------ 1. inventory
     pdf.sec("1. Camera inventory and acquisition")
@@ -259,7 +265,11 @@ def main():
     pdf.sec("4. Evaluation on one matched recorded window")
     base = ev.get("baseline", {})
     srcctx = ev.get("fox_source_context", {})
-    hw = (f"{env.get('cpu', '?')}, {env.get('logical_cpus', '?')} logical CPUs, {env.get('memory', '')}; "
+    cpu = env.get("cpu", "?")
+    if cpu in ("arm", "arm64") and "macOS" in env.get("platform", ""):
+        cpu = "Apple silicon Mac (arm64)"
+    mem = f", {env['memory']}" if env.get("memory") else ""
+    hw = (f"{cpu}, {env.get('logical_cpus', '?')} logical CPUs{mem}; "
           f"{env.get('platform', '')}; Python {env.get('python', '?')}, OpenCV {env.get('opencv', '?')}, "
           f"NumPy {env.get('numpy', '?')}, {env.get('ffmpeg', '')}")
     pdf.p(
@@ -324,10 +334,36 @@ def main():
               "are decoded frames overwritten before the sender used them (bursty HLS delivery). 'tx obsolete' are "
               "encoded frames replaced before the link took them. Sequence gaps on TCP equal sender-side "
               "discards. Nothing is lost in transit.", size=8.0)
-    pdf.image_w(FIG / "adaptive_timeline.png", 7.0,
-                "Adaptive policy on three cameras (least, median and most active): sender score, thresholds and "
-                "ACTIVE periods. Every change is logged (results/adaptive_policy_changes_eval.csv).")
-    pdf.image_w(FIG / "artifacts_closeup.png", 7.0, "Close-ups of JPEG artifacts at q90/q60/q30 on the same frame.")
+    pdf.p("**4.1 Adaptive policy: what happened and why.**", size=8.8)
+    cc = cal.get("cameras", {})
+    sim_changes = sum(v["simulated_changes"] for v in cc.values())
+    busy = [k for k, v in cc.items() if v["simulated_active_fraction"] >= 0.75]
+    quiet = [k for k, v in cc.items() if v["simulated_active_fraction"] == 0]
+    pdf.p(
+        f"The policy was meant to send 2 fps while quiet and 10 fps during activity (on if score >= 0.004, off after "
+        f"3 s below 0.002). On the real footage it made **{a60.get('policy_changes', 0)} changes**, in the evaluation "
+        f"and in the live demo alike. Its score counted pixels of a **160x90** thumbnail that changed by more than "
+        f"**18** grey levels in **0.1 s**. In these wide sunset views the moving objects are distant cars, a crane "
+        f"and an aircraft, only a few pixels in size. In 0.1 s they barely change a 160x90 pixel, so the score stayed "
+        f"near 0 (99th percentile <= 0.0006) and the policy never left QUIET. As a result A60 equals F60_2fps plus the "
+        f"q90 refreshes: 5% more bytes, slightly higher PSNR (refresh frames), and identical CV results. The thresholds "
+        f"were chosen before any real data existed, and this experiment shows that the trigger has to be calibrated "
+        f"on the target cameras.")
+    if cc:
+        pdf.p(
+            f"**Offline calibration on the same recording** (results/adaptive_calibration.json, not re-run through "
+            f"the pipeline). I changed the score to use 640x360 pixels, a 0.5-s difference and a 10-level threshold, "
+            f"and set on/off to 0.002/0.001. The 95th-percentile score then ranges from "
+            f"{min(v['score_p95'] for v in cc.values()):.4f} to {max(v['score_p95'] for v in cc.values()):.4f}, and "
+            f"the simulated policy switches {sim_changes} times. It stays QUIET on {', '.join(quiet) or 'none'}, but "
+            f"it is ACTIVE >= 75% of the time on {', '.join(busy) or 'none'} (likely haze/heat "
+            f"shimmer, the moving crane at the stadium and changing sunset light). The rate saving of a correctly triggered policy would therefore be much smaller than the "
+            f"5x of fixed 2 fps on these cameras. Without object-level gating, global lighting change dominates a "
+            f"pixel-difference trigger.", size=8.4)
+    pdf.image_w(FIG / "adaptive_timeline.png", 5.6,
+                "Shipped policy on three cameras: sender score vs. the on/off thresholds. The score never reached "
+                "'on', so no ACTIVE period occurred (0 changes, results/adaptive_policy_changes_eval.csv).")
+    pdf.image_w(FIG / "artifacts_closeup.png", 6.0, "Close-ups of JPEG artifacts at q90/q60/q30 on the same frame.")
 
     # ------------------------------------------------------------------ 5. failure test
     pdf.sec("5. Controlled failure and recovery test (demo run)")
@@ -350,40 +386,45 @@ def main():
             f"Mosaic: {mosaic_probe.get('summary', 'see README')}.")
         frames = jload(FIG / "demo_frames.json", [])
         for fr in frames[1:3]:
-            pdf.image_w(FIG / fr["file"], 6.2, fr["title"])
+            pdf.image_w(FIG / fr["file"], 5.4, fr["title"])
     else:
         pdf.p("Demo run not found (run make_demo.py).")
 
     # ------------------------------------------------------------------ 6. discussion
     pdf.sec("6. What I would deploy, where aggressive compression fails, limitations")
-    best = None
-    if cfgs:
-        ok = [r for r in cfgs.values() if isinstance(r.get("cv_f1"), float) and not math.isnan(r["cv_f1"])]
-        if ok:
-            top = max(r["cv_f1"] for r in ok)
-            best = min((r for r in ok if r["cv_f1"] >= top - 0.05), key=lambda r: r["mbps"])
-    f30 = cfgs.get("F30", {})
+    f30, f90 = cfgs.get("F30", {}), cfgs.get("F90", {})
     f2 = cfgs.get("F60_2fps", {})
-    if best:
-        pdf.p(
-            f"**Deploy:** {best['config']} ({best['fps']} fps, q{best['quality']}). It is the cheapest configuration whose "
-            f"motion F1 ({f(best['cv_f1'])}) is within 0.05 of the best, at {f(best['mbps'], 3)} Mbps for all "
-            f"cameras ({f(best['cr_vs_raw10fps'], 1)}:1 vs. raw tiles). Quiet tiles still refresh at 2 fps plus a q90 "
-            f"refresh every 10 s, so freshness is never lost.")
+    ref = ev.get("cv_reference_uncompressed_10fps", {})
     pdf.p(
-        f"**Where aggressive compression fails.** At q30 the mean PSNR drops to {f(f30.get('psnr_db'), 1)} dB "
-        f"(q60: {f(f60.get('psnr_db'), 1)} dB), and the 8x8 blocking changes from frame to frame. Background "
-        f"subtraction sees that flicker as foreground, so precision is {f(f30.get('cv_precision'))} vs. "
-        f"{f(f60.get('cv_precision'))} at q60. Small distant objects (aircraft, cars on far roads) are only a few "
-        f"pixels in a 320x180 tile and are smeared into the blocks. A fixed 2 fps keeps per-frame quality "
-        f"({f(f2.get('psnr_db'), 1)} dB) but its display PSNR falls to {f(f2.get('display_psnr_db'), 1)} dB and its "
-        f"recall is {f(f2.get('cv_recall'))}: short events between samples are missed, and a 0.5 s frame gap is too "
-        f"long for a 10-s background model to follow.", size=8.6)
+        f"**What I would deploy.** JPEG q60 at 2 fps with the periodic q90 refresh, i.e. the configuration A60 "
+        f"actually ran: {f(a60.get('mbps'), 3)} Mbps for all cameras ({f(a60.get('cr_vs_raw10fps'), 0)}:1 vs. raw "
+        f"tiles), PSNR {f(a60.get('psnr_db'), 1)} dB and SSIM {f(a60.get('ssim'), 3)}, plus the recalibrated trigger "
+        f"from 4.1 to raise busy cameras to 10 fps. Its motion F1 ({f(a60.get('cv_f1'))}) is within one or two "
+        f"labels of every 10-fps configuration (F1 {f(min(f60.get('cv_f1', 0), f30.get('cv_f1', 0), f90.get('cv_f1', 0)))}-"
+        f"{f(max(f60.get('cv_f1', 0), f30.get('cv_f1', 0), f90.get('cv_f1', 0)))}). With "
+        f"{ev.get('labels', 0)} labels, a difference of one label moves F1 by about 0.05, so those differences are "
+        f"noise. The detector on uncompressed tiles scores the same (F1 {f(ref.get('f1'))}), so here compression is "
+        f"not what limits the vision task.")
+    pdf.p(
+        f"**Where aggressive compression fails.** At q30 the fidelity loss is clear: PSNR "
+        f"{f(f30.get('psnr_db'), 1)} dB vs. {f(f90.get('psnr_db'), 1)} dB at q90, and SSIM {f(f30.get('ssim'), 3)} vs. "
+        f"{f(f90.get('ssim'), 3)}. The close-up shows 8x8 blocking, ringing on building edges, and fine detail such as "
+        f"windows, distant cars and the aircraft merging into flat blocks. q30 saves only "
+        f"{f(100 * (1 - f30.get('mbps', 0) / f60.get('mbps', 1)), 0)}% over q60, because a 320x180 tile is already small "
+        f"and the fixed JPEG/protocol overhead per frame weighs more. Its slightly higher F1 here "
+        f"({f(f30.get('cv_f1'))}) is within label noise and is not evidence that q30 helps: a detector looking for "
+        f"objects only a few pixels wide cannot gain from losing them. Dropping frames is the other aggressive "
+        f"lever. At 2 fps, display PSNR ({f(f2.get('display_psnr_db'), 2)} dB) stays close to per-frame PSNR only "
+        f"because these scenes are nearly static. Any event shorter than 0.5 s, for example a fast car crossing a "
+        f"320-px tile, can fall entirely between samples.", size=8.6)
     pdf.bullets([
-        "**CV sensitivity:** camera pan/zoom or auto-exposure change the whole frame, so they trigger every "
-        "configuration until the background model re-learns it (about 10 s). Rain, headlights, cloud shadows and "
-        "tree/flag motion cause false positives. Compression flicker matters most at low q. Night scenes lose small "
-        "objects.",
+        f"**CV sensitivity:** MOG2 with a 10-s background flagged the sunset airport views (haze over the runways, "
+        f"changing light) as moving most of the time: {ref.get('fp', 0)} false positives against "
+        f"{ref.get('tp', 0)} true positives on uncompressed tiles. It also missed most few-pixel targets, such as "
+        f"the Rome aircraft and distant King & Queen traffic (recall {f(ref.get('recall'))}). Camera pan/zoom, "
+        f"auto-exposure, rain, headlights and compression flicker at low q cause further false alarms. A 1-s frame "
+        f"difference that matches the labelling question, or a small object detector on a larger tile, would suit "
+        f"this task better.",
         "**Labels:** 6 sampled instants per camera, labelled by me on the original recording. Half were drawn "
         "where the reference detector fired, to balance the classes. That is a small sample and it favours detectable "
         "events, so P/R are indicative, not a benchmark.",

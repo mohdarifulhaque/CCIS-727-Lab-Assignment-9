@@ -1,0 +1,54 @@
+{
+  "method": "Offline check on the same recorded 60-s window: score = fraction of 640x360 luma pixels (3x3 Gaussian blur) that changed by more than 10 grey levels vs. the frame 0.5 s earlier; hysteresis policy simulated with on 0.002, off 0.001, hold 3 s. The shipped sender used 160x90 thumbnails, 0.1 s difference and an 18-level threshold.",
+  "cameras": {
+    "atl_airport": {
+      "score_p50": 0.00121,
+      "score_p95": 0.00804,
+      "score_max": 0.01095,
+      "simulated_changes": 3,
+      "simulated_active_fraction": 0.922
+    },
+    "cdc": {
+      "score_p50": 0.0013,
+      "score_p95": 0.01574,
+      "score_max": 0.05015,
+      "simulated_changes": 1,
+      "simulated_active_fraction": 0.982
+    },
+    "kingqueen": {
+      "score_p50": 0.00129,
+      "score_p95": 0.00371,
+      "score_max": 0.00485,
+      "simulated_changes": 3,
+      "simulated_active_fraction": 0.813
+    },
+    "marietta101": {
+      "score_p50": 0.00012,
+      "score_p95": 0.00023,
+      "score_max": 0.00028,
+      "simulated_changes": 0,
+      "simulated_active_fraction": 0.0
+    },
+    "mbstadium": {
+      "score_p50": 0.00059,
+      "score_p95": 0.00935,
+      "score_max": 0.0647,
+      "simulated_changes": 3,
+      "simulated_active_fraction": 0.8
+    },
+    "pdk": {
+      "score_p50": 0.0007,
+      "score_p95": 0.00185,
+      "score_max": 0.00208,
+      "simulated_changes": 2,
+      "simulated_active_fraction": 0.242
+    },
+    "rome": {
+      "score_p50": 2e-05,
+      "score_p95": 0.0001,
+      "score_max": 0.00014,
+      "simulated_changes": 0,
+      "simulated_active_fraction": 0.0
+    }
+  }
+}

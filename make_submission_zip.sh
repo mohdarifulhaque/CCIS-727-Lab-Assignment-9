@@ -11,7 +11,7 @@ for f in report.pdf mosaic.mp4 results/results.csv results/inventory.csv results
 done
 n=$(($(wc -l < labels/labels.csv) - 1))
 [ "$n" -ge 30 ] || { echo "only $n labels; at least 30 are required"; exit 1; }
-if grep -rl "wmsAuthSign=" --include='*.json' --include='*.csv' --include='*.py' --include='*.md' . 2>/dev/null \
+if grep -rlE "wmsAuthSign=[A-Za-z0-9+/]{8}" --include='*.json' --include='*.csv' --include='*.py' --include='*.md' . 2>/dev/null \
      | grep -v '^./.venv' | grep -v '^./runs' | grep -v '^./recordings' ; then
   echo "a signed token was found in the files above; remove it before submitting"; exit 1
 fi
