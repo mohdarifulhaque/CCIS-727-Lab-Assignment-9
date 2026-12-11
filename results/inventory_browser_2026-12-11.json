@@ -1,0 +1,18 @@
+{
+  "method": "Built-in browser: opened https://www.fox5atlanta.com/netcams, listed the camera headings and the WMVision iframes, then loaded each iframe's player page and read its HLS master and media playlists. Tokens removed.",
+  "page_checked_utc": "2026-12-11T20:38:30Z",
+  "headings_on_page": ["101 Marietta", "Mercedes-Benz Stadium", "The Centers for Disease Control & Prevention",
+                       "Aerotropolis Airport Cam - Hartsfield-Jackson Atlanta International Airport",
+                       "DeKalb Peachtree Airport", "King & Queen Buildings", "Rome"],
+  "not_listed_vs_assignment": ["Fun Spot"],
+  "cameras": [
+    {"name": "101 Marietta", "uid": "fce0a608f9b7b8144d5f67ad81c85e5f", "stream": "https://wmso-us-ea1.wetmet.net/live/289-06-01/playlist.m3u8", "access_utc": "2026-12-11T20:39:04Z", "master": "1 rendition, BANDWIDTH=1039118, 1280x720, 30 fps, avc1.64001f", "media": "8 s MPEG-TS segments, MEDIA-SEQUENCE 2941", "status": "live"},
+    {"name": "Mercedes-Benz Stadium", "uid": "34e0bcc3060a321ecd874488fca27b43", "stream": "https://wmso-us-ea1.wetmet.net/live/289-05-01/playlist.m3u8", "access_utc": "2026-12-11T20:39:04Z", "master": "1 rendition, BANDWIDTH=980904, 1280x720, 30 fps, avc1.4d001f", "media": "8 s segments, MEDIA-SEQUENCE 1447", "status": "live"},
+    {"name": "CDC", "uid": "752a25e1e83892a7e4357f750586fb5b", "stream": "https://wmso-us-ea1.wetmet.net/live/289-01-01/playlist.m3u8", "access_utc": "2026-12-11T20:39:04Z", "master": "1 rendition, BANDWIDTH=1051041, 1280x720, 30 fps, avc1.4d001f", "media": "8 s segments, MEDIA-SEQUENCE 4866", "status": "live"},
+    {"name": "Aerotropolis / Hartsfield-Jackson Airport", "uid": "c2cc952dc6e8f807dd5ad9439918cb02", "stream": "https://wmso-us-ea1.wetmet.net/live/289-07-01/playlist.m3u8", "access_utc": "2026-12-11T20:39:04Z", "master": "1 rendition, BANDWIDTH=1079735, 1280x720, 30 fps, avc1.64001f", "media": "8.33 s segments, MEDIA-SEQUENCE 204", "status": "live"},
+    {"name": "DeKalb Peachtree Airport", "uid": "9ad7fb8fcc75c9420af8001ba9790b3f", "stream": "https://wmso-us-ea1.wetmet.net/live/289-03-01/playlist.m3u8", "access_utc": "2026-12-11T20:39:05Z", "master": "1 rendition, BANDWIDTH=349136, 1280x720, 30 fps, avc1.4d001f", "media": "8 s segments, MEDIA-SEQUENCE 4680", "status": "live"},
+    {"name": "King & Queen Buildings", "uid": "507d5bcd09a004adc2b5418bb3bca235", "stream": "https://wmso-us-ea1.wetmet.net/live/289-09-01/playlist.m3u8", "access_utc": "2026-12-11T20:39:05Z", "master": "1 rendition, BANDWIDTH=889567, 1280x720, 30 fps, avc1.4d001f", "media": "8.02 s segments, MEDIA-SEQUENCE 2377", "status": "live"},
+    {"name": "Rome", "uid": "41b9fe508ed30d5172a31932538389f8", "stream": "https://wmso-us-ea1.wetmet.net/live/289-11-01/playlist.m3u8", "access_utc": "2026-12-11T20:39:05Z", "master": "1 rendition, BANDWIDTH=232761, 1280x720, 30 fps, avc1.4d001f", "media": "8.02 s segments, MEDIA-SEQUENCE 349", "status": "live"},
+    {"name": "Fun Spot", "uid": null, "stream": null, "access_utc": "2026-12-11T20:38:30Z", "status": "inaccessible", "reason": "listed in the assignment (page checked Nov 4) but not on the Netcams page on 2026-12-11; no player id"}
+  ]
+}

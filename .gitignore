@@ -1,0 +1,25 @@
+# FOX footage and anything derived from it: course submission only, never public
+recordings/
+runs/
+*.mp4
+results/thumbs/
+results/closeup_raw/
+results/figures/demo_*.jpg
+labels/sheets/
+report.pdf
+*.zip
+# local configuration / temporary signed URLs
+config/config.json
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.mplconfig/
+.DS_Store
+# figure built from FOX frames (crops of footage)
+results/figures/artifacts_closeup.png
+# lecture PDFs and instructions are course material, not part of the submission
+Basic_compression.pdf
+Image compression.pdf
+instructions.rtf

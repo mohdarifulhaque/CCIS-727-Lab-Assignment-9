@@ -1,0 +1,5 @@
+numpy>=1.26
+opencv-python>=4.9
+matplotlib>=3.8
+fpdf2>=2.7
+# system: FFmpeg + ffprobe on PATH (macOS: brew install ffmpeg; Ubuntu: apt install ffmpeg)

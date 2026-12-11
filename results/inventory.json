@@ -1,0 +1,326 @@
+{
+  "checked_utc": "2026-12-11T21:59:14+00:00",
+  "netcams_page_status": "ok",
+  "player_ids_on_page": [
+    "fce0a608f9b7b8144d5f67ad81c85e5f",
+    "34e0bcc3060a321ecd874488fca27b43",
+    "752a25e1e83892a7e4357f750586fb5b",
+    "c2cc952dc6e8f807dd5ad9439918cb02",
+    "9ad7fb8fcc75c9420af8001ba9790b3f",
+    "507d5bcd09a004adc2b5418bb3bca235",
+    "41b9fe508ed30d5172a31932538389f8"
+  ],
+  "cameras": [
+    {
+      "camera_id": "marietta101",
+      "camera_name": "101 Marietta",
+      "source_page": "https://www.fox5atlanta.com/netcams",
+      "player_url": "https://api.wetmet.net/widgets/stream/frame.php?uid=fce0a608f9b7b8144d5f67ad81c85e5f",
+      "access_time_utc": "2026-12-11T21:57:46Z",
+      "listed_on_page": true,
+      "stream_url_no_token": "https://wmso-us-ea1.wetmet.net/live/289-06-01/playlist.m3u8",
+      "playlist_type": "master",
+      "renditions": [
+        {
+          "bandwidth": 1042694,
+          "resolution": "1280x720",
+          "frame_rate": 30.0,
+          "codecs": "avc1.64001f"
+        }
+      ],
+      "chosen_rendition": "1280x720@30 1042694 bps (declared)",
+      "segment_target_s": 8.0,
+      "media_sequence_advanced": true,
+      "last_segment_bytes": 1037384,
+      "last_segment_duration_s": 7.956,
+      "measured_segment_kbps": 1043.1,
+      "ffprobe": {
+        "codec_name": "h264",
+        "profile": "High",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "30/1",
+        "r_frame_rate": "30/1",
+        "bit_rate": null
+      },
+      "ffprobe_note": "bit_rate not reported by ffprobe (missing metadata is not a measured zero)",
+      "playback_check": {
+        "decoded_frames": 121,
+        "seconds_requested": 4.0,
+        "wall_s": 1.62,
+        "ok": true,
+        "thumbnail": "results/thumbs/marietta101.jpg"
+      },
+      "status": "live",
+      "reason": ""
+    },
+    {
+      "camera_id": "mbstadium",
+      "camera_name": "Mercedes-Benz Stadium",
+      "source_page": "https://www.fox5atlanta.com/netcams",
+      "player_url": "https://api.wetmet.net/widgets/stream/frame.php?uid=34e0bcc3060a321ecd874488fca27b43",
+      "access_time_utc": "2026-12-11T21:57:58Z",
+      "listed_on_page": true,
+      "stream_url_no_token": "https://wmso-us-ea1.wetmet.net/live/289-05-01/playlist.m3u8",
+      "playlist_type": "master",
+      "renditions": [
+        {
+          "bandwidth": 981333,
+          "resolution": "1280x720",
+          "frame_rate": 30.0,
+          "codecs": "avc1.4d001f"
+        }
+      ],
+      "chosen_rendition": "1280x720@30 981333 bps (declared)",
+      "segment_target_s": 8.0,
+      "media_sequence_advanced": true,
+      "last_segment_bytes": 956544,
+      "last_segment_duration_s": 8.0,
+      "measured_segment_kbps": 956.5,
+      "ffprobe": {
+        "codec_name": "h264",
+        "profile": "Main",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "30/1",
+        "r_frame_rate": "30/1",
+        "bit_rate": null
+      },
+      "ffprobe_note": "bit_rate not reported by ffprobe (missing metadata is not a measured zero)",
+      "playback_check": {
+        "decoded_frames": 120,
+        "seconds_requested": 4.0,
+        "wall_s": 1.71,
+        "ok": true,
+        "thumbnail": "results/thumbs/mbstadium.jpg"
+      },
+      "status": "live",
+      "reason": ""
+    },
+    {
+      "camera_id": "cdc",
+      "camera_name": "CDC",
+      "source_page": "https://www.fox5atlanta.com/netcams",
+      "player_url": "https://api.wetmet.net/widgets/stream/frame.php?uid=752a25e1e83892a7e4357f750586fb5b",
+      "access_time_utc": "2026-12-11T21:58:10Z",
+      "listed_on_page": true,
+      "stream_url_no_token": "https://wmso-us-ea1.wetmet.net/live/289-01-01/playlist.m3u8",
+      "playlist_type": "master",
+      "renditions": [
+        {
+          "bandwidth": 1057803,
+          "resolution": "1280x720",
+          "frame_rate": 30.0,
+          "codecs": "avc1.4d001f"
+        }
+      ],
+      "chosen_rendition": "1280x720@30 1057803 bps (declared)",
+      "segment_target_s": 8.0,
+      "media_sequence_advanced": true,
+      "last_segment_bytes": 1053928,
+      "last_segment_duration_s": 8.0,
+      "measured_segment_kbps": 1053.9,
+      "ffprobe": {
+        "codec_name": "h264",
+        "profile": "Main",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "30/1",
+        "r_frame_rate": "30/1",
+        "bit_rate": null
+      },
+      "ffprobe_note": "bit_rate not reported by ffprobe (missing metadata is not a measured zero)",
+      "playback_check": {
+        "decoded_frames": 120,
+        "seconds_requested": 4.0,
+        "wall_s": 1.63,
+        "ok": true,
+        "thumbnail": "results/thumbs/cdc.jpg"
+      },
+      "status": "live",
+      "reason": ""
+    },
+    {
+      "camera_id": "funspot",
+      "camera_name": "Fun Spot",
+      "source_page": "https://www.fox5atlanta.com/netcams",
+      "player_url": "",
+      "access_time_utc": "2026-12-11T21:58:22Z",
+      "listed_on_page": false,
+      "status": "inaccessible",
+      "reason": "not listed on Netcams page (inventory 2026-12-11); no player id"
+    },
+    {
+      "camera_id": "atl_airport",
+      "camera_name": "Aerotropolis / Hartsfield-Jackson",
+      "source_page": "https://www.fox5atlanta.com/netcams",
+      "player_url": "https://api.wetmet.net/widgets/stream/frame.php?uid=c2cc952dc6e8f807dd5ad9439918cb02",
+      "access_time_utc": "2026-12-11T21:58:22Z",
+      "listed_on_page": true,
+      "stream_url_no_token": "https://wmso-us-ea1.wetmet.net/live/289-07-01/playlist.m3u8",
+      "playlist_type": "master",
+      "renditions": [
+        {
+          "bandwidth": 1080306,
+          "resolution": "1280x720",
+          "frame_rate": 30.0,
+          "codecs": "avc1.64001f"
+        }
+      ],
+      "chosen_rendition": "1280x720@30 1080306 bps (declared)",
+      "segment_target_s": 9.0,
+      "media_sequence_advanced": true,
+      "last_segment_bytes": 1074608,
+      "last_segment_duration_s": 8.334,
+      "measured_segment_kbps": 1031.5,
+      "ffprobe": {
+        "codec_name": "h264",
+        "profile": "High",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "30/1",
+        "r_frame_rate": "30/1",
+        "bit_rate": null
+      },
+      "ffprobe_note": "bit_rate not reported by ffprobe (missing metadata is not a measured zero)",
+      "playback_check": {
+        "decoded_frames": 120,
+        "seconds_requested": 4.0,
+        "wall_s": 1.72,
+        "ok": true,
+        "thumbnail": "results/thumbs/atl_airport.jpg"
+      },
+      "status": "live",
+      "reason": ""
+    },
+    {
+      "camera_id": "pdk",
+      "camera_name": "DeKalb Peachtree Airport",
+      "source_page": "https://www.fox5atlanta.com/netcams",
+      "player_url": "https://api.wetmet.net/widgets/stream/frame.php?uid=9ad7fb8fcc75c9420af8001ba9790b3f",
+      "access_time_utc": "2026-12-11T21:58:35Z",
+      "listed_on_page": true,
+      "stream_url_no_token": "https://wmso-us-ea1.wetmet.net/live/289-03-01/playlist.m3u8",
+      "playlist_type": "master",
+      "renditions": [
+        {
+          "bandwidth": 393729,
+          "resolution": "1280x720",
+          "frame_rate": 30.0,
+          "codecs": "avc1.4d001f"
+        }
+      ],
+      "chosen_rendition": "1280x720@30 393729 bps (declared)",
+      "segment_target_s": 8.0,
+      "media_sequence_advanced": true,
+      "last_segment_bytes": 388784,
+      "last_segment_duration_s": 8.0,
+      "measured_segment_kbps": 388.8,
+      "ffprobe": {
+        "codec_name": "h264",
+        "profile": "Main",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "30/1",
+        "r_frame_rate": "30/1",
+        "bit_rate": null
+      },
+      "ffprobe_note": "bit_rate not reported by ffprobe (missing metadata is not a measured zero)",
+      "playback_check": {
+        "decoded_frames": 120,
+        "seconds_requested": 4.0,
+        "wall_s": 1.7,
+        "ok": true,
+        "thumbnail": "results/thumbs/pdk.jpg"
+      },
+      "status": "live",
+      "reason": ""
+    },
+    {
+      "camera_id": "kingqueen",
+      "camera_name": "King & Queen Buildings",
+      "source_page": "https://www.fox5atlanta.com/netcams",
+      "player_url": "https://api.wetmet.net/widgets/stream/frame.php?uid=507d5bcd09a004adc2b5418bb3bca235",
+      "access_time_utc": "2026-12-11T21:58:47Z",
+      "listed_on_page": true,
+      "stream_url_no_token": "https://wmso-us-ea1.wetmet.net/live/289-09-01/playlist.m3u8",
+      "playlist_type": "master",
+      "renditions": [
+        {
+          "bandwidth": 842147,
+          "resolution": "1280x720",
+          "frame_rate": 30.0,
+          "codecs": "avc1.4d001f"
+        }
+      ],
+      "chosen_rendition": "1280x720@30 842147 bps (declared)",
+      "segment_target_s": 9.0,
+      "media_sequence_advanced": true,
+      "last_segment_bytes": 849948,
+      "last_segment_duration_s": 8.022,
+      "measured_segment_kbps": 847.6,
+      "ffprobe": {
+        "codec_name": "h264",
+        "profile": "Main",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "30/1",
+        "r_frame_rate": "359/12",
+        "bit_rate": null
+      },
+      "ffprobe_note": "bit_rate not reported by ffprobe (missing metadata is not a measured zero)",
+      "playback_check": {
+        "decoded_frames": 120,
+        "seconds_requested": 4.0,
+        "wall_s": 2.69,
+        "ok": true,
+        "thumbnail": "results/thumbs/kingqueen.jpg"
+      },
+      "status": "live",
+      "reason": ""
+    },
+    {
+      "camera_id": "rome",
+      "camera_name": "Rome",
+      "source_page": "https://www.fox5atlanta.com/netcams",
+      "player_url": "https://api.wetmet.net/widgets/stream/frame.php?uid=41b9fe508ed30d5172a31932538389f8",
+      "access_time_utc": "2026-12-11T21:59:01Z",
+      "listed_on_page": true,
+      "stream_url_no_token": "https://wmso-us-ea1.wetmet.net/live/289-11-01/playlist.m3u8",
+      "playlist_type": "master",
+      "renditions": [
+        {
+          "bandwidth": 156527,
+          "resolution": "1280x720",
+          "frame_rate": 30.0,
+          "codecs": "avc1.4d001f"
+        }
+      ],
+      "chosen_rendition": "1280x720@30 156527 bps (declared)",
+      "segment_target_s": 9.0,
+      "media_sequence_advanced": true,
+      "last_segment_bytes": 155852,
+      "last_segment_duration_s": 8.022,
+      "measured_segment_kbps": 155.4,
+      "ffprobe": {
+        "codec_name": "h264",
+        "profile": "Main",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "30/1",
+        "r_frame_rate": "359/12",
+        "bit_rate": null
+      },
+      "ffprobe_note": "bit_rate not reported by ffprobe (missing metadata is not a measured zero)",
+      "playback_check": {
+        "decoded_frames": 120,
+        "seconds_requested": 4.0,
+        "wall_s": 1.64,
+        "ok": true,
+        "thumbnail": "results/thumbs/rome.jpg"
+      },
+      "status": "live",
+      "reason": ""
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "mosaic.mp4": {
+    "codec": "h264",
+    "width": 1280,
+    "height": 472,
+    "fps": 10.0,
+    "duration_s": 30.0,
+    "bytes": 658901,
+    "mbps": 0.17570693333333331,
+    "audio": "none"
+  },
+  "demo.mp4": {
+    "codec": "h264",
+    "width": 1280,
+    "height": 472,
+    "fps": 10.0,
+    "duration_s": 170.0,
+    "bytes": 3830439,
+    "mbps": 0.1802559529411765,
+    "audio": "none"
+  },
+  "summary": "mosaic.mp4 is h264 1280x472 at 10 fps, 30.0 s, 0.66 MB = 0.176 Mbps, no audio"
+}

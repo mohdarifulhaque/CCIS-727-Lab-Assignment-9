@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Normal operation",
+    "file": "demo_0.jpg",
+    "source": "mosaic_00250.png"
+  },
+  {
+    "title": "Camera feed cut (controlled)",
+    "file": "demo_1.jpg",
+    "source": "mosaic_00550.png"
+  },
+  {
+    "title": "TCP link cut (controlled)",
+    "file": "demo_2.jpg",
+    "source": "mosaic_01050.png"
+  }
+]

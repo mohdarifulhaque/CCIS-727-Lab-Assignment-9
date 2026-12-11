@@ -1,0 +1,9 @@
+camera_name,camera_id,source_page,access_time_utc,status,reason,codec,width,height,avg_frame_rate,ffprobe_bit_rate,declared_bandwidth_bps,measured_segment_kbps,stream_url_no_token
+101 Marietta,marietta101,https://www.fox5atlanta.com/netcams,2026-12-11T21:57:46Z,live,,h264,1280,720,30/1,not reported,1042694,1043.1,https://wmso-us-ea1.wetmet.net/live/289-06-01/playlist.m3u8
+Mercedes-Benz Stadium,mbstadium,https://www.fox5atlanta.com/netcams,2026-12-11T21:57:58Z,live,,h264,1280,720,30/1,not reported,981333,956.5,https://wmso-us-ea1.wetmet.net/live/289-05-01/playlist.m3u8
+CDC,cdc,https://www.fox5atlanta.com/netcams,2026-12-11T21:58:10Z,live,,h264,1280,720,30/1,not reported,1057803,1053.9,https://wmso-us-ea1.wetmet.net/live/289-01-01/playlist.m3u8
+Fun Spot,funspot,https://www.fox5atlanta.com/netcams,2026-12-11T21:58:22Z,inaccessible,not listed on Netcams page (inventory 2026-12-11); no player id,,,,,not reported,,,
+Aerotropolis / Hartsfield-Jackson,atl_airport,https://www.fox5atlanta.com/netcams,2026-12-11T21:58:22Z,live,,h264,1280,720,30/1,not reported,1080306,1031.5,https://wmso-us-ea1.wetmet.net/live/289-07-01/playlist.m3u8
+DeKalb Peachtree Airport,pdk,https://www.fox5atlanta.com/netcams,2026-12-11T21:58:35Z,live,,h264,1280,720,30/1,not reported,393729,388.8,https://wmso-us-ea1.wetmet.net/live/289-03-01/playlist.m3u8
+King & Queen Buildings,kingqueen,https://www.fox5atlanta.com/netcams,2026-12-11T21:58:47Z,live,,h264,1280,720,30/1,not reported,842147,847.6,https://wmso-us-ea1.wetmet.net/live/289-09-01/playlist.m3u8
+Rome,rome,https://www.fox5atlanta.com/netcams,2026-12-11T21:59:01Z,live,,h264,1280,720,30/1,not reported,156527,155.4,https://wmso-us-ea1.wetmet.net/live/289-11-01/playlist.m3u8

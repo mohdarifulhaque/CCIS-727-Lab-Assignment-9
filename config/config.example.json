@@ -1,0 +1,25 @@
+{
+  "_comment": "Template. Copy to config/config.json to change settings. Camera 'uid' values are the public WMVision player ids embedded in https://www.fox5atlanta.com/netcams (no tokens). Signed stream URLs are resolved at run time and never stored here.",
+  "tile": [320, 180],
+  "ingest_canvas": [640, 360],
+  "ingest_fps": 10,
+  "heartbeat_s": 1.0,
+  "frame_timeout_s": 25.0,
+  "stale_after_s": 3.0,
+  "offline_after_s": 10.0,
+  "mosaic_fps": 10,
+  "adaptive": {"low_fps": 2, "high_fps": 10, "on_thr": 0.004, "off_thr": 0.002, "hold_s": 3.0,
+               "refresh_s": 10.0, "refresh_quality": 90},
+  "motion": {"history_s": 10.0, "var_threshold": 32, "min_area": 40, "warmup_s": 2.0},
+  "cameras": [
+    {"id": "marietta101", "name": "101 Marietta", "uid": "fce0a608f9b7b8144d5f67ad81c85e5f"},
+    {"id": "mbstadium", "name": "Mercedes-Benz Stadium", "uid": "34e0bcc3060a321ecd874488fca27b43"},
+    {"id": "cdc", "name": "CDC", "uid": "752a25e1e83892a7e4357f750586fb5b"},
+    {"id": "funspot", "name": "Fun Spot", "listed": false,
+     "offline_reason": "not listed on Netcams page (inventory 2026-12-11); no player id"},
+    {"id": "atl_airport", "name": "Aerotropolis / Hartsfield-Jackson", "uid": "c2cc952dc6e8f807dd5ad9439918cb02"},
+    {"id": "pdk", "name": "DeKalb Peachtree Airport", "uid": "9ad7fb8fcc75c9420af8001ba9790b3f"},
+    {"id": "kingqueen", "name": "King & Queen Buildings", "uid": "507d5bcd09a004adc2b5418bb3bca235"},
+    {"id": "rome", "name": "Rome", "uid": "41b9fe508ed30d5172a31932538389f8"}
+  ]
+}
